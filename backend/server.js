@@ -18,11 +18,10 @@ app.use(express.json());
 // =========================
 
 const pool = new Pool({
-  user: "postgres",
-  host: "localhost",
-  database: "task_manager",
-  password: process.env.DB_PASSWORD,
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
 // Test database connection
